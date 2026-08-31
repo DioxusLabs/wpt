@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<title>An auto-height column-wrap flex container sizes to its content and does not wrap its lines against ancestor-derived available space</title>
+<link rel="help" href="https://drafts.csswg.org/css-flexbox-1/#flex-lines">
+<link rel="help" href="https://drafts.csswg.org/css-flexbox-1/#intrinsic-cross-sizes">
+<link rel="author" title="Nico Burns" href="mailto:nico@nicoburns.com">
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<script src="/resources/check-layout-th.js"></script>
+<style>
+.parent {
+    position: relative;
+    width: 400px;
+    height: 150px;
+}
+.colwrap {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+}
+.item {
+    width: 60px;
+    height: 100px;
+}
+</style>
+<body onload="checkLayout('.colwrap')">
+
+<!-- Auto-height column-wrap container inside a shorter fixed-height row flex parent.
+     The container's automatic main size is content-based, so both items form a
+     single 200px-tall column rather than wrapping at the parent's 150px height. -->
+<div class="parent" style="display: flex; align-items: flex-start;">
+    <div class="colwrap" data-expected-width="60" data-expected-height="200">
+        <div class="item" data-offset-x="0" data-offset-y="0"></div>
+        <div class="item" data-offset-x="0" data-offset-y="100"></div>
+    </div>
+</div>
+
+<!-- Same, inside a shorter fixed-height block parent. -->
+<div class="parent">
+    <div class="colwrap" data-expected-width="400" data-expected-height="200">
+        <div class="item" data-offset-x="0" data-offset-y="0"></div>
+        <div class="item" data-offset-x="0" data-offset-y="100"></div>
+    </div>
+</div>
+
+<!-- A min-height smaller than the content should also not cause wrapping. -->
+<div class="parent" style="display: flex; align-items: flex-start;">
+    <div class="colwrap" style="min-height: 50px" data-expected-width="60" data-expected-height="200">
+        <div class="item" data-offset-x="0" data-offset-y="0"></div>
+        <div class="item" data-offset-x="0" data-offset-y="100"></div>
+    </div>
+</div>
+
+<!-- Control: with an explicit height the lines DO wrap. -->
+<div class="parent" style="display: flex; align-items: flex-start;">
+    <div class="colwrap" style="height: 100px" data-expected-width="120" data-expected-height="100">
+        <div class="item" data-offset-x="0" data-offset-y="0"></div>
+        <div class="item" data-offset-x="60" data-offset-y="0"></div>
+    </div>
+</div>
+
+</body>
